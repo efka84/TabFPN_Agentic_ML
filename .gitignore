@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and generated artifacts
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+!data/raw/ro_shared_data/
+!data/raw/ro_shared_data/**
+
+reports/figures/*
+!reports/figures/.gitkeep
