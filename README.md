@@ -4,14 +4,59 @@
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Model](https://img.shields.io/badge/model-TabPFN-4B3F8C)
-![MCP](https://img.shields.io/badge/MCP-announced-9E9E9E)
-![Status](https://img.shields.io/badge/status-showcase-informational)
+![CI](https://github.com/efka84/tabpfn-agentic-ml/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+| | |
+| --- | --- |
+| **What** | A reproducible study of **TabPFN** as the prediction layer for data-science agents |
+| **Why** | LLMs can reason about tables but still need a model; TabPFN fits in a single forward pass and returns calibrated uncertainty |
+| **Inside** | Notebooks for classification, regression with prediction intervals, forecasting, interpretability, and KV-cache inference; smoke tests and CI |
+| **Status** | Educational showcase — a benchmark against gradient-boosted trees and a worked agent-tool example are next |
 
 Most of the world's operational data lives in tables — spreadsheets, data warehouses, clinical registries, transaction ledgers. Large language models are excellent at reasoning *about* that data, but the moment an agent needs an actual prediction, the workflow collapses into the familiar ritual: pick a model, engineer features, tune hyperparameters, validate, repeat.
 
 **TabPFN** (Tabular Prior-data Fitted Network) removes that bottleneck. It is a pretrained transformer that performs *in-context learning* directly on a tabular dataset: fit is a single forward pass, and predictions come with calibrated uncertainty. That makes it an unusually good primitive for an autonomous data-science agent — a model that can be called as a tool, on demand, in seconds.
 
-This repository documents the case for tabular foundation models as the prediction layer of data-science agents.
+---
+
+## Quickstart
+
+This project uses [uv](https://docs.astral.sh/uv/) for Python and dependency management. Python 3.12+ is required.
+
+```bash
+git clone https://github.com/efka84/tabpfn-agentic-ml.git
+cd tabpfn-agentic-ml
+uv sync
+cp .env.example .env        # add your Prior Labs token
+uv run jupyter lab notebooks/
+```
+
+The notebooks use the hosted `tabpfn-client`. To run the open-source model locally instead:
+
+```bash
+uv sync --extra local
+```
+
+Run the checks (also run in CI on every push):
+
+```bash
+uv run pytest
+uv run ruff check .
+```
+
+### Repository tour
+
+| Path | What's there |
+| --- | --- |
+| `notebooks/L2.ipynb` | Classification, regression with prediction intervals, and time-series forecasting |
+| `notebooks/L3.ipynb` | SHAP waterfalls, a SHAP beeswarm, and partial dependence plots |
+| `notebooks/L4.ipynb` | KV-cache inference: reuse a fixed training context across repeated requests |
+| `notebooks/helper.py` | Shared data loaders and plotting helpers |
+| `data/` | `raw/` → `interim/` → `processed/` layout; datasets stay out of git |
+| `tests/` | Environment smoke tests |
+| `reports/figures/` | Generated charts and report assets |
+| `pyproject.toml`, `uv.lock` | Dependencies and the reproducible lockfile |
 
 ---
 
@@ -83,7 +128,6 @@ The trajectory matters more than any single number: the same interface that hand
 
 ## One model, three ways to use it
 
-
 - **Open source (non-commercial)** — run the weights locally with the `tabpfn` Python package. Full control, no data leaves your environment.
 - **API & VPC** — announced managed inference for teams that do not want to operate GPU infrastructure, including private-cloud deployment.
 - **MCP** — announced agent-native integration. An MCP server will turn TabPFN into a tool that any compatible agent can discover and call, without managing models or GPUs.
@@ -111,57 +155,6 @@ Prediction tasks in healthcare, finance, industrials, energy, tech, and many mor
 | Tech | Customer lifetime value |
 
 The common thread is **medium-sized, high-stakes tabular prediction** — exactly the workload where hiring a specialist or waiting on a tuning cycle is too slow, and where a strong out-of-the-box baseline changes what an agent can attempt.
-
----
-
-## Getting started
-
-This project uses [uv](https://docs.astral.sh/uv/) for Python and dependency management. Python 3.12+ is required.
-
-```bash
-git clone https://github.com/efka84/Tabular-Foundation-Models-for-Data-Science-Agents.git
-cd Tabular-Foundation-Models-for-Data-Science-Agents
-uv sync
-```
-
-Launch the notebooks:
-
-```bash
-uv run jupyter lab notebooks/
-```
-
-- `notebooks/L2.ipynb` — classification, regression with prediction intervals, and time-series forecasting
-- `notebooks/L3.ipynb` — SHAP explanations and partial dependence plots
-
-`uv sync` installs the hosted `tabpfn-client` used by the notebook. To run the open-source model locally instead, install the optional `local` extra:
-
-```bash
-uv sync --extra local
-```
-
-Run the checks:
-
-```bash
-uv run pytest
-uv run ruff check .
-```
-
-### Repository layout
-
-```
-.
-├── data/
-│   ├── raw/             # Immutable source data
-│   ├── interim/         # Partially cleaned data
-│   └── processed/       # Analysis-ready data
-├── notebooks/           # Exploratory analysis and lessons
-├── src/                 # Reusable Python modules
-├── scripts/             # Reproducible entry points
-├── tests/               # Automated checks
-├── reports/figures/     # Generated charts and report assets
-├── pyproject.toml       # Project metadata and dependencies
-└── uv.lock              # Reproducible dependency lockfile
-```
 
 ---
 
@@ -210,9 +203,24 @@ The model is not the whole agent — but it is the piece that turns a question a
 
 ---
 
-## Project status
+## Project status & roadmap
 
-The repository includes a reproducible uv environment, the course helper module and datasets, and two hands-on notebooks: `notebooks/L2.ipynb` covers classification, regression with prediction intervals, and time-series forecasting, while `notebooks/L3.ipynb` covers SHAP explanations and partial dependence. Future iterations will add benchmarks against gradient-boosted baselines and a worked example of exposing prediction as an agent tool.
+The repository includes a reproducible uv environment, shared datasets, the course helper module, and hands-on notebooks: `L2` covers classification, regression with prediction intervals, and forecasting; `L3` covers SHAP explanations and partial dependence; `L4` covers KV-cache inference for repeated requests.
+
+- [x] Reproducible environment, datasets, and helper module
+- [x] Classification, regression, forecasting, and interpretability notebooks
+- [x] Smoke tests, linting, and CI on every push
+- [ ] Benchmark TabPFN against a gradient-boosted baseline (ROC AUC, fit time)
+- [ ] Expose prediction as an agent tool (MCP / function calling)
+- [ ] End-to-end worked example: question → data → prediction → report
+
+---
+
+## Provenance
+
+- Course: [Tabular Foundation Models for Data Science Agents](https://www.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents), DeepLearning.AI with Prior Labs
+- Helper functions and shared datasets: public mirror at [`ermadhan/tabularfoundationmodels-learning`](https://github.com/ermadhan/tabularfoundationmodels-learning)
+- Lesson notebooks are distributed through the DeepLearning.AI course workspace and require a login; `L3` and `L4` were recreated from the public lesson material.
 
 ---
 
@@ -223,5 +231,7 @@ The repository includes a reproducible uv environment, the course helper module 
 - [Prior Labs](https://priorlabs.ai) — the team behind TabPFN
 
 ---
+
+**Built by [Fawad Karimi](https://www.linkedin.com/in/fawadkarimi/)** — data scientist working on ML models and agentic AI. · [fawad.karimi@pm.me](mailto:fawad.karimi@pm.me)
 
 <sub>TabPFN is developed by Prior Labs. This repository is an independent educational showcase and is not affiliated with or endorsed by Prior Labs. Diagrams are recreated from Prior Labs' public overview of TabPFN.</sub>
