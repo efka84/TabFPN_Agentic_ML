@@ -7,13 +7,6 @@
 ![CI](https://github.com/fawad-karimi/tabpfn-agentic-ml/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-| | |
-| --- | --- |
-| **What** | A reproducible study of **TabPFN** as the prediction layer for data-science agents |
-| **Why** | LLMs can reason about tables but still need a model; TabPFN fits in a single forward pass and returns calibrated uncertainty |
-| **Inside** | Notebooks for classification, regression with prediction intervals, forecasting, interpretability, and KV-cache inference; smoke tests and CI |
-| **Status** | Educational showcase — a benchmark against gradient-boosted trees and a worked agent-tool example are next |
-
 Most of the world's operational data lives in tables — spreadsheets, data warehouses, clinical registries, transaction ledgers. Large language models are excellent at reasoning *about* that data, but the moment an agent needs an actual prediction, the workflow collapses into the familiar ritual: pick a model, engineer features, tune hyperparameters, validate, repeat.
 
 **TabPFN** (Tabular Prior-data Fitted Network) removes that bottleneck. It is a pretrained transformer that performs *in-context learning* directly on a tabular dataset: fit is a single forward pass, and predictions come with calibrated uncertainty. That makes it an unusually good primitive for an autonomous data-science agent — a model that can be called as a tool, on demand, in seconds.
@@ -203,18 +196,8 @@ The model is not the whole agent — but it is the piece that turns a question a
 
 ---
 
-## Project status & roadmap
 
-The repository includes a reproducible uv environment, shared datasets, the course helper module, and hands-on notebooks: `L2` covers classification, regression with prediction intervals, and forecasting; `L3` covers SHAP explanations and partial dependence; `L4` covers KV-cache inference for repeated requests.
 
-- [x] Reproducible environment, datasets, and helper module
-- [x] Classification, regression, forecasting, and interpretability notebooks
-- [x] Smoke tests, linting, and CI on every push
-- [ ] Benchmark TabPFN against a gradient-boosted baseline (ROC AUC, fit time)
-- [ ] Expose prediction as an agent tool (MCP / function calling)
-- [ ] End-to-end worked example: question → data → prediction → report
-
----
 
 ## Provenance
 
@@ -231,7 +214,5 @@ The repository includes a reproducible uv environment, shared datasets, the cour
 - [Prior Labs](https://priorlabs.ai) — the team behind TabPFN
 
 ---
-
-**Built by [Fawad Karimi](https://www.linkedin.com/in/fawadkarimi/)** — data scientist working on ML models and agentic AI. · [fawad.karimi@pm.me](mailto:fawad.karimi@pm.me)
 
 <sub>TabPFN is developed by Prior Labs. This repository is an independent educational showcase and is not affiliated with or endorsed by Prior Labs. Diagrams are recreated from Prior Labs' public overview of TabPFN.</sub>
