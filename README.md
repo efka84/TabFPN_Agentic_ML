@@ -96,29 +96,6 @@ The training rows are passed in context at inference time, so there is no separa
 
 ---
 
-## The capability curve
-
-TabPFN's row limit has grown roughly **1000× in under two years**, moving it from small benchmarks into real analytical workloads.
-
-```mermaid
-xychart-beta
-    title "1000x Increase in Row Limit in Less Than 2 Years"
-    x-axis ["Jan 2025", "Nov 2025", "May 2026", "Late 2026"]
-    y-axis "Row Limit" 0 --> 10000000
-    line [10000, 100000, 1000000, 10000000]
-```
-
-| Generation | Timeline | Maximum rows |
-| --- | --- | --- |
-| TabPFN v2 | Jan 2025 | 10,000 |
-| TabPFN-2.5 | Nov 2025 | 100,000 |
-| TabPFN-3 | May 2026 | 1,000,000 |
-| TabPFN-4 | Late 2026 | 10,000,000 |
-
-The trajectory matters more than any single number: the same interface that handled toy datasets now covers customer-level, patient-level, and transaction-level tables at production scale.
-
----
-
 ## One model, three ways to use it
 
 - **Open source (non-commercial)** — run the weights locally with the `tabpfn` Python package. Full control, no data leaves your environment.
