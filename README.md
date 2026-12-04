@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Model](https://img.shields.io/badge/model-TabPFN-4B3F8C)
-![CI](https://github.com/efka84/tabpfn-agentic-ml/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/fawad-karimi/tabpfn-agentic-ml/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 | | |
@@ -25,7 +25,7 @@ Most of the world's operational data lives in tables — spreadsheets, data ware
 This project uses [uv](https://docs.astral.sh/uv/) for Python and dependency management. Python 3.12+ is required.
 
 ```bash
-git clone https://github.com/efka84/tabpfn-agentic-ml.git
+git clone https://github.com/fawad-karimi/tabpfn-agentic-ml.git
 cd tabpfn-agentic-ml
 uv sync
 cp .env.example .env        # add your Prior Labs token
